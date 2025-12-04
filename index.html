@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Custom Date Calculator</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        select, input, button {
+            padding: 10px;
+            font-size: 16px;
+            margin: 5px 0;
+            width: 100%;
+        }
+        .result { margin-top: 15px; font-size: 18px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<h2>🗓️ Custom Date + Months Calculator</h2>
+
+<label>দিন (Day):</label>
+<select id="day"></select>
+
+<label>মাস (Month):</label>
+<select id="month">
+    <option value="0">January</option>
+    <option value="1">February</option>
+    <option value="2">March</option>
+    <option value="3">April</option>
+    <option value="4">May</option>
+    <option value="5">June</option>
+    <option value="6">July</option>
+    <option value="7">August</option>
+    <option value="8">September</option>
+    <option value="9">October</option>
+    <option value="10">November</option>
+    <option value="11">December</option>
+</select>
+
+<label>সাল (Year):</label>
+<select id="year"></select>
+
+<label>কত মাস যোগ করবেন:</label>
+<input type="number" id="monthsInput" placeholder="যেমন: ৬">
+
+<button onclick="calculate()">Calculate</button>
+
+<div class="result" id="result"></div>
+<!-- Footer Link -->
+<div class="footer">
+    🌟 <a href="https://www.facebook.com/antiseptic.citizen" target="_blank">
+    Created by Arif</a> 🌟
+</div>
+<script>
+    // দিন লিস্ট
+    const daySelect = document.getElementById("day");
+    for (let i = 1; i <= 31; i++) {
+        let opt = document.createElement("option");
+        opt.value = i;
+        opt.text = i;
+        daySelect.appendChild(opt);
+    }
+
+    // সাল লিস্ট (বর্তমান সাল → 1900)
+    const yearSelect = document.getElementById("year");
+    const currentYear = new Date().getFullYear();
+    for (let y = currentYear; y >= 1900; y--) {
+        let opt = document.createElement("option");
+        opt.value = y;
+        opt.text = y;
+        yearSelect.appendChild(opt);
+    }
+
+    function calculate() {
+        const day = parseInt(document.getElementById("day").value);
+        const month = parseInt(document.getElementById("month").value);
+        const year = parseInt(document.getElementById("year").value);
+        const monthsToAdd = parseInt(document.getElementById("monthsInput").value);
+
+        if (isNaN(day) || isNaN(month) || isNaN(year) || isNaN(monthsToAdd)) {
+            document.getElementById("result").innerHTML = "সব তথ্য দিন!";
+            return;
+        }
+
+        let date = new Date(year, month, day);
+        date.setMonth(date.getMonth() + monthsToAdd);
+
+        const finalDate =
+            date.getDate().toString().padStart(2, '0') + "-" +
+            (date.getMonth() + 1).toString().padStart(2, '0') + "-" +
+            date.getFullYear();
+
+        document.getElementById("result").innerHTML = "ফলাফল: " + finalDate;
+    }
+</script>
+
+</body>
+</html>
